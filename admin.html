@@ -207,14 +207,49 @@
       max-width: 100%;
     }
     #invBgPattern {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-size: 100% auto;
-      background-position: top center;
-      background-repeat: repeat-y;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       transition: opacity 0.35s ease;
+    }
+    /* Keep background neatly inside 420px simulated mobile frame in admin preview */
+    #invitationFrame.is-mobile-frame #invBgPattern {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      margin-bottom: -100vh;
+    }
+    /* Soft readable frosted plate behind section titles & quote so motif never interferes with text */
+    .inv-heading-plate {
+      display: inline-block;
+      background-color: var(--inv-bg);
+      background: color-mix(in srgb, var(--inv-bg) 88%, transparent);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 0.75rem 1.35rem;
+      border-radius: 1rem;
+      border: 1px solid color-mix(in srgb, var(--inv-border) 65%, transparent);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      max-width: 100%;
+    }
+    /* Safe horizontal breathing room so cards sit cleanly inside ornate side borders */
+    .inv-section-safe {
+      padding-left: 1.75rem !important;
+      padding-right: 1.75rem !important;
+    }
+    @media (min-width: 640px) {
+      .inv-section-safe {
+        padding-left: 2.5rem !important;
+        padding-right: 2.5rem !important;
+      }
+    }
+    #invitationFrame.is-mobile-frame .inv-section-safe {
+      padding-left: 1.75rem !important;
+      padding-right: 1.75rem !important;
     }
     #invitationFrame > *:not(#invBgPattern):not(#coverOverlay):not(#btnMusicToggle) {
       position: relative;
@@ -821,20 +856,24 @@
         </div>
 
         <!-- QUOTE SECTION -->
-        <div class="py-16 px-5 text-center max-w-2xl mx-auto">
-          <div class="ornament-divider mb-6">
-            <i data-lucide="heart" class="w-4 h-4 inv-accent-text"></i>
+        <div class="inv-section-safe py-14 text-center max-w-2xl mx-auto">
+          <div class="inv-heading-plate w-full py-6 px-6 rounded-3xl">
+            <div class="ornament-divider mb-4">
+              <i data-lucide="heart" class="w-4 h-4 inv-accent-text"></i>
+            </div>
+            <p id="quoteText" class="font-display text-lg sm:text-2xl italic leading-relaxed inv-primary-text"></p>
+            <p id="quoteSource" class="mt-3 text-xs uppercase tracking-[0.2em] font-semibold inv-accent-text"></p>
           </div>
-          <p id="quoteText" class="font-display text-xl sm:text-2xl italic leading-relaxed inv-primary-text"></p>
-          <p id="quoteSource" class="mt-4 text-xs uppercase tracking-[0.2em] font-semibold inv-accent-text"></p>
         </div>
 
         <!-- COUPLE SECTION -->
-        <div id="sec-mempelai" class="py-12 px-5 max-w-4xl mx-auto">
-          <div class="text-center mb-10">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Assalamu'alaikum Wr. Wb.</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Mempelai Berbahagia</h3>
-            <p class="mt-2 text-sm inv-muted-text max-w-xl mx-auto">Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+        <div id="sec-mempelai" class="inv-section-safe py-12 max-w-4xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Assalamu'alaikum Wr. Wb.</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Mempelai Berbahagia</h3>
+              <p class="mt-2 text-xs sm:text-sm inv-muted-text max-w-xl mx-auto">Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+            </div>
           </div>
 
           <div class="couple-grid grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6">
@@ -867,10 +906,12 @@
         </div>
 
         <!-- EVENTS SECTION -->
-        <div id="sec-acara" class="py-16 px-5 max-w-4xl mx-auto">
-          <div class="text-center mb-10">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Save The Date</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Rangkaian Acara</h3>
+        <div id="sec-acara" class="inv-section-safe py-14 max-w-4xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Save The Date</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Rangkaian Acara</h3>
+            </div>
           </div>
 
           <div class="events-grid grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -923,19 +964,23 @@
         </div>
 
         <!-- LOVE STORY SECTION -->
-        <div id="sec-story" class="py-14 px-5 max-w-3xl mx-auto">
-          <div class="text-center mb-10">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Our Journey</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Kisah Cinta</h3>
+        <div id="sec-story" class="inv-section-safe py-14 max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Our Journey</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Kisah Cinta</h3>
+            </div>
           </div>
           <div id="storyList" class="story-list space-y-4 relative before:absolute before:left-4 sm:before:left-1/2 before:top-2 before:bottom-2 before:w-px before:bg-stone-300/70"></div>
         </div>
 
         <!-- GALLERY SECTION -->
-        <div id="sec-gallery" class="py-14 px-5 max-w-4xl mx-auto">
-          <div class="text-center mb-10">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Prewedding Moments</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Galeri Momen</h3>
+        <div id="sec-gallery" class="inv-section-safe py-14 max-w-4xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Prewedding Moments</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Galeri Momen</h3>
+            </div>
           </div>
           <div class="gallery-grid grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
             <button data-lightbox="hero" class="gallery-lead col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/10] sm:aspect-[4/3] shadow-xs cursor-pointer">
@@ -951,11 +996,13 @@
         </div>
 
         <!-- DIGITAL GIFT SECTION -->
-        <div id="sec-gift" class="py-14 px-5 max-w-3xl mx-auto">
-          <div class="text-center mb-9">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Wedding Gift</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Amplop Digital</h3>
-            <p class="mt-2 text-sm inv-muted-text max-w-lg mx-auto">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut:</p>
+        <div id="sec-gift" class="inv-section-safe py-14 max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">Wedding Gift</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Amplop Digital</h3>
+              <p class="mt-2 text-xs sm:text-sm inv-muted-text max-w-lg mx-auto">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut:</p>
+            </div>
           </div>
 
           <div class="gift-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -998,10 +1045,12 @@
         </div>
 
         <!-- RSVP & WISHES SECTION -->
-        <div id="sec-rsvp" class="py-16 px-5 max-w-3xl mx-auto">
-          <div class="text-center mb-9">
-            <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">RSVP & Wishes</p>
-            <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Konfirmasi & Ucapan</h3>
+        <div id="sec-rsvp" class="inv-section-safe py-14 max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <div class="inv-heading-plate">
+              <p class="text-[11px] uppercase tracking-[0.25em] inv-accent-text font-semibold mb-1">RSVP &amp; Wishes</p>
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold inv-primary-text">Konfirmasi &amp; Ucapan</h3>
+            </div>
           </div>
 
           <form id="rsvpForm" class="inv-surface border rounded-3xl p-5 sm:p-7 shadow-xs space-y-4">
@@ -1042,10 +1091,12 @@
         </div>
 
         <!-- FOOTER -->
-        <footer class="pt-12 pb-20 sm:pb-12 px-5 text-center border-t inv-border">
-          <p class="text-sm inv-muted-text max-w-md mx-auto">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-          <p id="footerCoupleNames" class="font-script text-4xl inv-primary-text mt-4"></p>
-          <p class="text-[11px] inv-muted-text mt-6">Dibuat dengan Studio Undangan Digital • Siap Import ke GitHub Pages & Vercel</p>
+        <footer class="inv-section-safe pt-12 pb-20 sm:pb-14 text-center border-t inv-border">
+          <div class="inv-heading-plate py-6 px-6 rounded-3xl max-w-lg mx-auto">
+            <p class="text-xs sm:text-sm inv-muted-text">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p id="footerCoupleNames" class="font-script text-4xl inv-primary-text mt-4"></p>
+            <p class="text-[11px] inv-muted-text mt-5">Copyright © 2026 Enan Digital</p>
+          </div>
         </footer>
 
         <!-- FLOATING MUSIC PLAYER -->
